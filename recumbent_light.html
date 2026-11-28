@@ -1,144 +1,154 @@
-
 <!doctype html>
 <html lang="fi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>RECUMBENT LIGHT</title>
+<meta name="theme-color" content="#10151f">
+<title>Recumbent Light 2.1</title>
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--panel:#1a2331;--muted:#9ba9ba;--line:#2c394b;--cyan:#32d4e8;--green:#4ade80}
 *{box-sizing:border-box}
-body{margin:0;padding:24px 16px;background:#101827;color:#f3f6fb;font-family:system-ui,sans-serif}
-.wrap{max-width:560px;margin:auto}
-h1{font-size:27px;letter-spacing:2px}
-.sub,.hint{color:#aab7ca}
-.panel{background:#1b293d;border:1px solid #31435d;border-radius:18px;padding:18px;margin:14px 0}
-.status{font-size:14px;color:#b8c5d8;margin:12px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5a33b;margin-right:8px}
-.dot.ok{background:#37cf8a}
-button{border:0;border-radius:12px;padding:14px 12px;font-size:15px;font-weight:650;color:white;background:#344966;cursor:pointer;min-height:48px}
-button.primary{background:#1677d2}
-button.danger{background:#a83d4b}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid button{width:100%}
-.wide{width:100%}
-label{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:600}
-input[type=range]{width:100%;accent-color:#36a1ff}
-.hint{font-size:13px;line-height:1.5}
-.footer{text-align:center;color:#8292a9;font-size:12px;margin:20px 0}
+body{margin:0;background:radial-gradient(ellipse at top,#1b2b3d 0,#10151f 55%);color:#f3f6fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:22px 16px 40px}
+main{max-width:480px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#687487}.dot.on{background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:29px;letter-spacing:1px;margin:4px 0}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.panel{background:rgba(26,35,49,.92);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 30px #0003}
+.connect{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#16b8d0,#2776ce);color:#06121b;font-size:16px;font-weight:800}
+.row{display:flex;gap:10px}.row>*{flex:1}.btn{border:1px solid var(--line);border-radius:13px;padding:13px 10px;background:#222e3e;color:#f3f6fa;font-weight:700;font-size:14px}
+.btn:active,.connect:active{transform:scale(.98)}.btn.off{color:#ffb4b4}.section-title{font-size:11px;letter-spacing:1.6px;color:var(--muted);font-weight:800;margin:3px 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.effect{min-height:58px;text-align:left;display:flex;align-items:center;gap:10px}
+.swatch{width:11px;height:30px;border-radius:8px;flex:none}.white{background:#fff;box-shadow:0 0 12px #fff}.rainbow{background:linear-gradient(#ff4c4c,#ffce45,#54e878,#39c8ff,#a76bff)}
+.breathe{background:linear-gradient(#20d8d0,#2468d8)}.color{background:linear-gradient(#a855f7,#16c6c6,#f59e0b)}
+.redblue{background:linear-gradient(#f22,#22f)}.amber{background:#ff9d00}.fire{background:linear-gradient(#ffea00,#ff6a00,#e21b00)}
+.sliderline{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.value{font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--cyan)}input[type=color]{width:58px;height:48px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#222e3e}
+select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#222e3e;color:#fff;font-size:15px}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 2px 0}.foot{font-size:11px;color:#77869a;text-align:center;margin-top:20px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>RECUMBENT LIGHT</h1>
-<p class="sub">AZUB · LED-valojen ohjaus</p>
+<main>
+ <div class="top"><div><div class="eyebrow">27 × WS2812B · ESP32-C3</div><h1>RECUMBENT LIGHT</h1></div><div class="status"><span id="dot" class="dot"></span><span id="status">Ei yhdistetty</span></div></div>
+ <p class="sub">Bluetooth-ohjattu valokeskus · versio 2.1</p>
+ <button class="connect" id="connect">YHDISTÄ BLUETOOTH</button>
 
-<section class="panel">
-<button class="primary wide" id="connect">YHDISTÄ BLUETOOTHILLA</button>
-<p class="status" id="status"><span class="dot"></span>Ei yhdistetty</p>
-<p class="hint">Yhdistä virrat päällä olevaan ESP32-valoyksikköön.</p>
-</section>
+ <section class="panel">
+  <div class="section-title">VIRTA JA AUTOMAATIO</div>
+  <div class="row"><button class="btn" id="on">VALOT PÄÄLLE</button><button class="btn off" id="off">VALOT POIS</button></div>
+  <button class="btn" id="auto" style="width:100%;margin-top:9px">AUTO – EFEKTIKIerto</button>
+ </section>
 
-<section class="panel">
-<div class="grid">
-<button class="primary" data-cmd="AUTO">AUTO</button>
-<button class="danger" data-cmd="OFF">VALOT POIS</button>
-<button data-cmd="WHITE">VALKOINEN</button>
-<button data-cmd="RAINBOW">SATEENKAARI</button>
-<button data-cmd="BREATHE">HENGITTÄVÄ</button>
-<button data-cmd="COLOR">VÄRIAALTO</button>
-<button class="wide" style="grid-column:1/-1" data-cmd="FLASH">VÄLÄHDYS</button>
-</div>
-</section>
+ <section class="panel">
+  <div class="section-title">VALITSE VALOTILA</div>
+  <div class="grid">
+   <button class="btn effect" data-cmd="WHITE"><span class="swatch white"></span>Valkoinen</button>
+   <button class="btn effect" data-cmd="RAINBOW"><span class="swatch rainbow"></span>Sateenkaari</button>
+   <button class="btn effect" data-cmd="BREATHE"><span class="swatch breathe"></span>Hengitys</button>
+   <button class="btn effect" data-cmd="COLOR"><span class="swatch color"></span>Väriaalto</button>
+   <button class="btn effect" data-cmd="KITT"><span class="swatch" style="background:#f00"></span>KITT-skanneri</button>
+   <button class="btn effect" data-cmd="POLICE"><span class="swatch redblue"></span>Police-show*</button>
+   <button class="btn effect" data-cmd="ORANGE"><span class="swatch amber"></span>Oranssi juoksu</button>
+   <button class="btn effect" data-cmd="BEACON"><span class="swatch amber"></span>Majakka</button>
+   <button class="btn effect" data-cmd="COMET"><span class="swatch rainbow"></span>Comet</button>
+   <button class="btn effect" data-cmd="FIRE"><span class="swatch fire"></span>Tuli</button>
+   <button class="btn effect" data-cmd="FLASH"><span class="swatch white"></span>Välähdys</button>
+  </div>
+  <p class="hint">*Police-efekti on koristeellinen valoshow, ei tieliikennekäyttöön.</p>
+ </section>
 
-<section class="panel">
-<label for="brightness">
-<span>KIRKKAUS</span>
-<output id="brightnessValue">120</output>
-</label>
-<input id="brightness" type="range" min="0" max="255" value="120">
-<p class="hint">Vedä liukusäädintä säätääksesi kirkkautta.</p>
-</section>
+ <section class="panel">
+  <div class="section-title">OMA VÄRI – KAIKKI LEDIT</div>
+  <div class="row" style="align-items:center">
+   <input type="color" id="allColor" value="#00b4ff" aria-label="Valitse väri kaikille ledeille">
+   <div style="flex:1"><div id="allHex" style="font-weight:800">#00B4FF</div><div class="hint" style="margin:3px 0">Valitse mikä tahansa sävy</div></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn" id="allSolid">KIINTEÄ VÄRI</button>
+   <button class="btn" id="allPulse">SYKKIVÄ VÄRI</button>
+  </div>
+ </section>
 
-<p class="footer">Yhteys toimii suoraan puhelimen ja ESP32:n välillä.</p>
-</div>
+ <section class="panel">
+  <div class="section-title">YKSITTÄINEN LED</div>
+  <label for="pixel">Valitse LED (1–27) tai kaikki</label>
+  <select id="pixel">
+   <option value="ALL">Kaikki LEDit</option>
+   <option value="0">LED 1</option><option value="1">LED 2</option><option value="2">LED 3</option>
+   <option value="3">LED 4</option><option value="4">LED 5</option><option value="5">LED 6</option>
+   <option value="6">LED 7</option><option value="7">LED 8</option><option value="8">LED 9</option>
+   <option value="9">LED 10</option><option value="10">LED 11</option><option value="11">LED 12</option>
+   <option value="12">LED 13</option><option value="13">LED 14</option><option value="14">LED 15</option>
+   <option value="15">LED 16</option><option value="16">LED 17</option><option value="17">LED 18</option>
+   <option value="18">LED 19</option><option value="19">LED 20</option><option value="20">LED 21</option>
+   <option value="21">LED 22</option><option value="22">LED 23</option><option value="23">LED 24</option>
+   <option value="24">LED 25</option><option value="25">LED 26</option><option value="26">LED 27</option>
+  </select>
+  <div class="row" style="align-items:center;margin-top:12px">
+   <input type="color" id="pixelColor" value="#ff3000" aria-label="Valitse yksittäisen LEDin väri">
+   <div style="flex:1"><div id="pixelHex" style="font-weight:800">#FF3000</div><div class="hint" style="margin:3px 0">Valitse LEDille oma väri</div></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn" id="pixelSolid">ASETA KIINTEÄ</button>
+   <button class="btn" id="pixelPulse">ASETA SYKKIVÄ</button>
+  </div>
+  <p class="hint">Yksittäisen LEDin valinta sammuttaa muut LEDit. Valitse “Kaikki LEDit”, jos haluat käyttää samaa väriä koko palkissa.</p>
+ </section>
 
+ <section class="panel">
+  <div class="section-title">KIRKKAUS</div>
+  <div class="sliderline"><span>LEDien teho</span><span class="value" id="brightnessValue">120 / 255</span></div>
+  <input id="brightness" type="range" min="1" max="255" value="120">
+  <p class="hint">Aloita maltillisella kirkkaudella. Täysi valkoinen voi kuluttaa 27 LEDillä noin 1,6 A viidellä voltilla.</p>
+ </section>
+ <p class="foot">Yhteys muodostetaan suoraan puhelimen ja ESP32:n välille BLE:llä.</p>
+</main>
 <script>
 const SERVICE='12345678-1234-1234-1234-123456789abc';
 const CHARACTERISTIC='87654321-4321-4321-4321-cba987654321';
-
-let device=null;
-let characteristic=null;
-
-const statusEl=document.getElementById('status');
-
-function setStatus(text,ok=false){
-  statusEl.innerHTML='<span class="dot '+(ok?'ok':'')+'"></span>'+text;
+let device=null, characteristic=null;
+const $=id=>document.getElementById(id);
+function setStatus(text,connected){$('status').textContent=text;$('dot').classList.toggle('on',!!connected)}
+async function send(command){
+ if(!characteristic){setStatus('Yhdistä ensin',false);return}
+ try{await characteristic.writeValueWithResponse(new TextEncoder().encode(command))}
+ catch(e){setStatus('Lähetys epäonnistui',false);console.error(e)}
 }
-
-async function connect(){
-  if(!navigator.bluetooth){
-    setStatus('Bluetooth ei ole käytettävissä. Avaa sivu Androidin Chromella.');
-    return;
-  }
-
-  try{
-    device=await navigator.bluetooth.requestDevice({
-      filters:[{services:[SERVICE]}]
-    });
-
-    device.addEventListener('gattserverdisconnected',()=>{
-      characteristic=null;
-      setStatus('Yhteys katkesi.');
-    });
-
-    const server=await device.gatt.connect();
-    const service=await server.getPrimaryService(SERVICE);
-
-    characteristic=await service.getCharacteristic(CHARACTERISTIC);
-
-    setStatus('Yhdistetty: '+(device.name || 'ESP32-C3'),true);
-
-  }catch(e){
-    setStatus('Yhteyttä ei muodostettu: '+e.message);
-  }
-}
-
-async function send(cmd){
-  if(!characteristic){
-    setStatus('Yhdistä ensin Bluetoothilla.');
-    return;
-  }
-
-  try{
-    await characteristic.writeValueWithResponse(
-      new TextEncoder().encode(cmd)
-    );
-    setStatus('Yhdistetty · komento: '+cmd,true);
-  }catch(e){
-    setStatus('Komennon lähetys epäonnistui: '+e.message);
-  }
-}
-
-document.getElementById('connect').addEventListener('click',connect);
-
-document.querySelectorAll('[data-cmd]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    send(button.dataset.cmd);
-  });
+function hex(id){return $(id).value.replace('#','').toUpperCase()}
+$('connect').addEventListener('click',async()=>{
+ if(!navigator.bluetooth){setStatus('Web Bluetooth ei ole käytettävissä',false);return}
+ try{
+  $('connect').disabled=true;$('connect').textContent='ETSITÄÄN LAITETTA…';
+  device=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}]});
+  device.addEventListener('gattserverdisconnected',()=>{characteristic=null;setStatus('Yhteys katkesi',false);$('connect').disabled=false;$('connect').textContent='YHDISTÄ BLUETOOTH'});
+  const server=await device.gatt.connect();
+  const service=await server.getPrimaryService(SERVICE);
+  characteristic=await service.getCharacteristic(CHARACTERISTIC);
+  setStatus('Yhdistetty',true);$('connect').textContent='YHDISTETTY: '+(device.name||'ESP32');
+ }catch(e){console.error(e);setStatus(e.message||'Yhteys epäonnistui',false);$('connect').disabled=false;$('connect').textContent='YHDISTÄ BLUETOOTH'}
 });
-
-const slider=document.getElementById('brightness');
-const output=document.getElementById('brightnessValue');
-let debounce;
-
-slider.addEventListener('input',()=>{
-  output.value=slider.value;
-  clearTimeout(debounce);
-  debounce=setTimeout(()=>{
-    send('BRIGHT:'+slider.value);
-  },180);
+$('on').onclick=()=>send('AUTO');
+$('off').onclick=()=>send('OFF');
+$('auto').onclick=()=>send('AUTO');
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.cmd)));
+$('allColor').oninput=()=>{$('allHex').textContent=hex('allColor')};
+$('pixelColor').oninput=()=>{$('pixelHex').textContent=hex('pixelColor')};
+$('allSolid').onclick=()=>send('SOLID:'+hex('allColor'));
+$('allPulse').onclick=()=>send('PULSE:'+hex('allColor'));
+$('pixelSolid').onclick=()=>{
+ const target=$('pixel').value;
+ if(target==='ALL') send('SOLID:'+hex('pixelColor'));
+ else send('PIXEL:'+target+':'+hex('pixelColor'));
+};
+$('pixelPulse').onclick=()=>{
+ const target=$('pixel').value;
+ if(target==='ALL') send('PULSE:'+hex('pixelColor'));
+ else send('PIXPULSE:'+target+':'+hex('pixelColor'));
+};
+let sliderTimer;
+$('brightness').addEventListener('input',e=>{
+ const v=Number(e.target.value);$('brightnessValue').textContent=v+' / 255';
+ clearTimeout(sliderTimer);sliderTimer=setTimeout(()=>send('BRIGHT:'+v),120);
 });
 </script>
 </body>
