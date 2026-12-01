@@ -1,0 +1,164 @@
+    milfpv
+    recumbent-light
+
+Repository navigation
+
+    Code
+    Issues
+    Pull requests
+    Actions
+    Projects
+    Wiki
+    Security and quality
+    Insights
+    Settings
+
+Files
+tT
+
+    recumbent_light.html
+
+    recumbent-light
+
+/
+in
+main
+
+    Edit
+    Preview
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+# 🚴 RECUMBENT LIGHT
+
+### A programmable LED lighting system for recumbent trikes
+
+**ESP32-C3 · WS2812B · Bluetooth LE · DIY Electronics**
+
+Recumbent Light is a custom-built, programmable LED lighting system designed for a recumbent trike.
+
+The project combines ESP32-based electronics with individually addressable RGB LEDs and a wireless control interface. The goal is to create a flexible lighting system with custom animations, colors and lighting effects.
+
+Built from scratch, tested in real-world conditions and continuously developed.
+
+## ✨ Features
+
+- Bluetooth Low Energy (BLE) control
+- 27 individually addressable WS2812B LEDs
+- Multiple animated lighting effects. Food Queue Guy recommended mode ;) 
+- Custom color selection
+- Adjustable brightness and animation speed
+- Individually configurable LED sections
+- Solid and pulsing color modes
+- Five custom lighting presets stored in ESP32 memory
+- Automatic and manual lighting modes
+- Automatic Bluetooth reconnection
+- Five different fireworks effects
+- Custom lighting animations
+
+## 🛠️ Hardware
+
+- ESP32-C3 microcontroller
+- 27 × WS2812B addressable RGB LEDs
+- 2S Li-ion battery pack (7.4V nominal)
+- DC-DC buck converter (2S battery voltage to regulated 5V)
+- Custom wiring and mounting for a recumbent trike
+
+## 💻 Software
+
+The project includes a browser-based control interface using HTML, CSS and JavaScript.
+
+Communication between the browser and ESP32 takes place directly over Bluetooth Low Energy using Web Bluetooth.
+
+No cloud connection is required for the control interface.
+
+## 🧪 Testing
+
+The system has undergone real-world testing in challenging operating conditions.
+
+Two consecutive test runs achieved successful results, with Bluetooth connectivity successfully recovering after interruptions.
+
+Testing and development are ongoing.
+
+## 🚀 Project Status
+
+**Active development**
+
+This is an evolving DIY electronics project. Hardware, software and lighting effects may change as development continues.
+
+## 📂 Repository
+
+The repository currently contains the browser-based control interface.
+
+The ESP32 controller firmware is maintained separately.
+
+## 📜 License
+
+GNU General Public License v3.0 (GPL-3.0)
+
+Type to search topics
